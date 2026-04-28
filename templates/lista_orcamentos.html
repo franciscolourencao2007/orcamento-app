@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lista de Orçamentos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Lista de Orçamentos</h2>
+
+<ul>
+    {% for o in orcamentos %}
+        <li>
+            <strong>{{ o[1] }}</strong><br>
+            {{ o[2] }}<br>
+            R$ {{ o[3] }}
+            <br><br>
+            <a href="/deletar/{{ o[0] }}">Excluir</a> |
+            <a href="/pdf/{{ o[0] }}">PDF</a>
+        </li>
+    {% endfor %}
+</ul>
+
+<a href="/">Voltar</a>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Criar Orçamento</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h2>Novo Orçamento</h2>
+
+<form method="POST">
+    Nome do Cliente:<br>
+    <input type="text" name="cliente" required><br><br>
+
+    Serviço:<br>
+    <input type="text" name="servico" required><br><br>
+
+    Valor:<br>
+    <input type="number" name="valor" required><br><br>
+
+    <button type="submit">Salvar</button>
+</form>
+
+<a href="/">Voltar</a>
+
+</body>
+</html>
