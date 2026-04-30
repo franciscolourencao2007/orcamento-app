@@ -49,16 +49,12 @@ python app.py
 ---
 
 ## 📸 Preview
-## 📸 Preview
 
 ### 🏠 Tela Inicial
-![Home](./prints/home.png)
+![Home](prints/home.png)
 
 ### ➕ Criar Orçamento
-![Criar](./prints/criar.png)
+![Criar](prints/criar.png)
 
 ### 📋 Lista de Orçamentos
-![Lista](./prints/lista.png)
-
-### 📄 PDF Gerado
-![PDF](./prints/pdf.png)
+![Lista](prints/lista.png)
