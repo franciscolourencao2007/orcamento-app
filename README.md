@@ -1,52 +1,51 @@
-#  Sistema de Orçamentos
+# 💼 Sistema de Orçamentos
 
 Aplicação web desenvolvida com Python + Flask para gerenciamento de orçamentos com geração de PDF.
----
 
-#  Funcionalidades
+## ✅ Funcionalidades
 
-* Criar orçamentos
-* Editar orçamentos
-* Excluir orçamentos
-* Gerar PDF
-* Interface responsiva
----
+- Criar orçamentos
+- Editar orçamentos
+- Excluir orçamentos
+- Gerar PDF
+- Interface responsiva
 
-# Tecnologias
+## 🛠 Tecnologias
 
-* Python
-* Flask
-* SQLite
-* HTML
-* CSS
-* ReportLab
----
+- Python
+- Flask
+- SQLite
+- HTML
+- CSS
+- ReportLab
 
-# 🗂 Estrutura do Projeto
+## 🗂 Estrutura do Projeto
 
+```
 orcamento-app/
-│
 ├── app.py
 ├── database.db
 ├── requirements.txt
 ├── Procfile
-│
 ├── templates/
 │   ├── index.html
 │   ├── criar_orcamento.html
 │   ├── editar_orcamento.html
 │   └── lista_orcamentos.html
-│
-├── static/
-│   └── style.css
-⚙️ Como rodar
+└── static/
+    └── style.css
+```
+
+## ⚙️ Como rodar
+
+```bash
 git clone https://github.com/franciscolourencao2007/orcamento-app.git
 cd orcamento-app
 python -m venv venv
 venv\Scripts\activate
 pip install -r requirements.txt
 python app.py
----
+```
 
 ## 📸 Preview
 
