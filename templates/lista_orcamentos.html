@@ -1,27 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Lista de Orçamentos</title>
+    <title>Lista</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
-<h2>Lista de Orçamentos</h2>
+<div class="container">
+    <h2>Orçamentos</h2>
 
-<ul>
     {% for o in orcamentos %}
-        <li>
+        <div class="card">
             <strong>{{ o[1] }}</strong><br>
             {{ o[2] }}<br>
-            R$ {{ o[3] }}
-            <br><br>
-            <a href="/deletar/{{ o[0] }}">Excluir</a> |
-            <a href="/pdf/{{ o[0] }}">PDF</a>
-        </li>
-    {% endfor %}
-</ul>
+            R$ {{ "%.2f"|format(o[3]) }}
 
-<a href="/">Voltar</a>
+            <div class="actions">
+                <a href="/editar/{{ o[0] }}">Editar</a>
+                <a href="/deletar/{{ o[0] }}">Excluir</a>
+                <a href="/pdf/{{ o[0] }}">PDF</a>
+            </div>
+        </div>
+    {% endfor %}
+
+    <a href="/">Voltar</a>
+</div>
 
 </body>
 </html>

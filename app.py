@@ -4,6 +4,9 @@ from reportlab.pdfgen import canvas
 
 app = Flask(__name__)
 
+# ------------------------
+# BANCO DE DADOS
+# ------------------------
 def init_db():
     conn = sqlite3.connect('database.db')
     cursor = conn.cursor()
@@ -21,6 +24,10 @@ def init_db():
     conn.close()
 
 init_db()
+
+# ------------------------
+# ROTAS
+# ------------------------
 
 @app.route('/')
 def index():
@@ -66,11 +73,42 @@ def deletar(id):
     cursor = conn.cursor()
 
     cursor.execute("DELETE FROM orcamentos WHERE id = ?", (id,))
-
     conn.commit()
     conn.close()
 
     return redirect('/lista')
+
+@app.route('/editar/<int:id>', methods=['GET', 'POST'])
+def editar(id):
+    conn = sqlite3.connect('database.db')
+    cursor = conn.cursor()
+
+    if request.method == 'POST':
+        cliente = request.form['cliente']
+        servico = request.form['servico']
+        valor = request.form['valor']
+
+        cursor.execute("""
+            UPDATE orcamentos
+            SET cliente = ?, servico = ?, valor = ?
+            WHERE id = ?
+        """, (cliente, servico, valor, id))
+
+        conn.commit()
+        conn.close()
+
+        return redirect('/lista')
+
+    cursor.execute("SELECT * FROM orcamentos WHERE id = ?", (id,))
+    orcamento = cursor.fetchone()
+
+    conn.close()
+
+    return render_template('editar_orcamento.html', o=orcamento)
+
+# ------------------------
+# GERAR PDF (MELHORADO)
+# ------------------------
 
 @app.route('/pdf/<int:id>')
 def gerar_pdf(id):
@@ -78,21 +116,33 @@ def gerar_pdf(id):
     cursor = conn.cursor()
 
     cursor.execute("SELECT * FROM orcamentos WHERE id = ?", (id,))
-    orcamento = cursor.fetchone()
+    o = cursor.fetchone()
 
     conn.close()
 
     file_name = f"orcamento_{id}.pdf"
     c = canvas.Canvas(file_name)
 
+    # TÍTULO
+    c.setFont("Helvetica-Bold", 18)
     c.drawString(100, 750, "ORÇAMENTO")
-    c.drawString(100, 700, f"Cliente: {orcamento[1]}")
-    c.drawString(100, 680, f"Serviço: {orcamento[2]}")
-    c.drawString(100, 660, f"Valor: R$ {orcamento[3]}")
+
+    # CONTEÚDO
+    c.setFont("Helvetica", 12)
+    c.drawString(100, 710, f"Cliente: {o[1]}")
+    c.drawString(100, 690, f"Serviço: {o[2]}")
+    c.drawString(100, 670, f"Valor: R$ {float(o[3]):.2f}")
+
+    # RODAPÉ
+    c.drawString(100, 630, "Obrigado pela preferência!")
 
     c.save()
 
     return send_file(file_name, as_attachment=True)
+
+# ------------------------
+# RODAR APP
+# ------------------------
 
 if __name__ == '__main__':
     app.run(debug=True)

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h2>Editar Orçamento</h2>
+
+    <form method="POST">
+        <input type="text" name="cliente" value="{{ o[1] }}" required>
+        <input type="text" name="servico" value="{{ o[2] }}" required>
+        <input type="number" name="valor" value="{{ o[3] }}" required>
+
+        <button type="submit">Atualizar</button>
+    </form>
+
+    <a href="/lista">Voltar</a>
+</div>
+
+</body>
+</html>
